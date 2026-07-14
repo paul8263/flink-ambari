@@ -28,6 +28,24 @@ def is_os_aarch64():
     return platform.platform().find("aarch64") > -1
 
 def install_jdk():
+    Logger.info('Creating Flink group')
+    import params
+
+    try:
+        grp.getgrnam(params.flink_group)
+    except KeyError:
+        Group(params.flink_group)
+
+    Logger.info('Creating Flink user')
+    try:
+        pwd.getpwnam(params.flink_user)
+    except KeyError:
+        User(params.flink_user,
+             gid=params.flink_group,
+             groups=[params.flink_group],
+             ignore_failures=True
+             )
+
     Logger.info('Installing JDK')
     import params
 
@@ -59,24 +77,6 @@ def install_jdk():
     File(os.path.join(params.jdk_installation_dir, jdk_tar_name), action='delete')
 
 def install_flink():
-    Logger.info('Creating Flink group')
-    import params
-
-    try:
-        grp.getgrnam(params.flink_group)
-    except KeyError:
-        Group(params.flink_group)
-
-    Logger.info('Creating Flink user')
-    try:
-        pwd.getpwnam(params.flink_user)
-    except KeyError:
-        User(params.flink_user,
-             gid=params.flink_group,
-             groups=[params.flink_group],
-             ignore_failures=True
-             )
-
     Logger.info('Creating Flink install directory')
     Directory([params.flink_installation_dir],
               mode=0755,

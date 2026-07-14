@@ -11,7 +11,7 @@
         "name": "flink_dashboard",
         "label": "Flink Dashboard (Grafana)",
         "requires_user_name": "false",
-        "component_name": "FLINK_CLIENT",
+        "component_name": "FLINK2_CLIENT",
         "url":"{{grafana_base_url}}/d/flink-dashboard/flink-dashboard-for-job-task-manager"
       }
     ]

@@ -25,6 +25,7 @@ class FlinkMaster(Script):
     def install(self, env):
         import params
         env.set_params(params)
+        install_jdk()
         install_flink()
         self.configure(env)
 

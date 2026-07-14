@@ -23,7 +23,7 @@
             <version>2.1.3</version>
             <components>
                 <component>
-                    <name>FLINK_CLIENT</name>
+                    <name>FLINK2_CLIENT</name>
                     <displayName>Flink Client</displayName>
                     <category>CLIENT</category>
                     <cardinality>1+</cardinality>

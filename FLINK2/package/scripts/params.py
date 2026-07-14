@@ -31,10 +31,10 @@ FLINK_DIR_NAME = 'flink-2.1.3'
 
 
 
-flink_user = flink_conf['flink_user']
-flink_group = flink_conf['flink_group']
+flink_user = 'flink'
+flink_group = 'flink'
 
-flink_download_url = os.path.join(repoin.get_base_url(), 'flink2', FLINK_TAR_NAME) if flink_conf['flink_download_url'] == 'DOWNLOAD_PROM_REPO' else flink_conf['flink_download_url']
+flink_download_url = os.path.join(repoin.get_base_url(), 'flink2', FLINK_TAR_NAME)
 
 stack_root = Script.get_stack_root()
 flink_installation_dir = os.path.join(stack_root, STACK_VERSION, 'flink2')
