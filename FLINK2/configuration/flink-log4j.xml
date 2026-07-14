@@ -17,9 +17,9 @@
 <configuration supports_final="false" supports_adding_forbidden="true">
   <property>
     <name>content</name>
-    <display-name>flink-log4j-cli template</display-name>
-    <description>Custom flink-log4j-cli.properties</description>
-    <value>
+    <display-name>flink-log4j template</display-name>
+    <description>Custom flink-log4j.properties</description>
+    <value><![CDATA[
 ################################################################################
 #  Licensed to the Apache Software Foundation (ASF) under one
 #  or more contributor license agreements.  See the NOTICE file
@@ -41,53 +41,48 @@
 # Allows this configuration to be modified at runtime. The file will be checked every 30 seconds.
 monitorInterval=30
 
-rootLogger.level = INFO
-rootLogger.appenderRef.file.ref = FileAppender
+# This affects logging for both user code and Flink
+rootLogger.level = ${env:ROOT_LOG_LEVEL:-INFO}
+rootLogger.appenderRef.file.ref = MainAppender
 
-# Log all infos in the given file
-appender.file.name = FileAppender
-appender.file.type = FILE
-appender.file.append = false
-appender.file.fileName = ${sys:log.file}
-appender.file.layout.type = PatternLayout
-appender.file.layout.pattern = %d{yyyy-MM-dd HH:mm:ss,SSS} %-5p %-60c %x - %m%n
+# Uncomment this if you want to _only_ change Flink's logging
+#logger.flink.name = org.apache.flink
+#logger.flink.level = INFO
 
-# Log output from org.apache.flink.yarn to the console. This is used by the
-# CliFrontend class when using a per-job YARN cluster.
-logger.yarn.name = org.apache.flink.yarn
-logger.yarn.level = INFO
-logger.yarn.appenderRef.console.ref = ConsoleAppender
-logger.yarncli.name = org.apache.flink.yarn.cli.FlinkYarnSessionCli
-logger.yarncli.level = INFO
-logger.yarncli.appenderRef.console.ref = ConsoleAppender
+# The following lines keep the log level of common libraries/connectors on
+# log level INFO. The root logger does not override this. You have to manually
+# change the log levels here.
+logger.pekko.name = org.apache.pekko
+logger.pekko.level = INFO
+logger.kafka.name= org.apache.kafka
+logger.kafka.level = INFO
 logger.hadoop.name = org.apache.hadoop
 logger.hadoop.level = INFO
-logger.hadoop.appenderRef.console.ref = ConsoleAppender
+logger.zookeeper.name = org.apache.zookeeper
+logger.zookeeper.level = INFO
+logger.shaded_zookeeper.name = org.apache.flink.shaded.zookeeper3
+logger.shaded_zookeeper.level = INFO
 
-# Make sure hive logs go to the file.
-logger.hive.name = org.apache.hadoop.hive
-logger.hive.level = INFO
-logger.hive.additivity = false
-logger.hive.appenderRef.file.ref = FileAppender
-
-# Log output from org.apache.flink.kubernetes to the console.
-logger.kubernetes.name = org.apache.flink.kubernetes
-logger.kubernetes.level = INFO
-logger.kubernetes.appenderRef.console.ref = ConsoleAppender
-
-appender.console.name = ConsoleAppender
-appender.console.type = CONSOLE
-appender.console.layout.type = PatternLayout
-appender.console.layout.pattern = %d{yyyy-MM-dd HH:mm:ss,SSS} %-5p %-60c %x - %m%n
-
-# suppress the warning that hadoop native libraries are not loaded (irrelevant for the client)
-logger.hadoopnative.name = org.apache.hadoop.util.NativeCodeLoader
-logger.hadoopnative.level = OFF
+# Log all infos in the given file
+appender.main.name = MainAppender
+appender.main.type = RollingFile
+appender.main.append = true
+appender.main.fileName = ${sys:log.file}
+appender.main.filePattern = ${sys:log.file}.%i
+appender.main.layout.type = PatternLayout
+appender.main.layout.pattern = %d{yyyy-MM-dd HH:mm:ss,SSS} %-5p %-60c %x - %m%n
+appender.main.policies.type = Policies
+appender.main.policies.size.type = SizeBasedTriggeringPolicy
+appender.main.policies.size.size = 100MB
+appender.main.policies.startup.type = OnStartupTriggeringPolicy
+appender.main.strategy.type = DefaultRolloverStrategy
+appender.main.strategy.max = ${env:MAX_LOG_FILE_NUMBER:-10}
 
 # Suppress the irrelevant (wrong) warnings from the Netty channel handler
 logger.netty.name = org.jboss.netty.channel.DefaultChannelPipeline
 logger.netty.level = OFF
 
+]]>
     </value>
     <value-attributes>
       <type>content</type>

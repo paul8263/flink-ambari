@@ -16,11 +16,47 @@ limitations under the License.
 
 from resource_management import *
 from resource_management.core.resources.system import File
+from resource_management.core.source import InlineTemplate
 from resource_management.core.logger import Logger
 from yarn_utils import *
 import pwd,grp
 import os
+import platform
 
+
+def is_os_aarch64():
+    return platform.platform().find("aarch64") > -1
+
+def install_jdk():
+    Logger.info('Installing JDK')
+    import params
+
+    Logger.info('Check existing files')
+
+    if is_os_aarch64():
+        Logger.info('Architecture: aarch64')
+        jdk_download_url = params.jdk_download_url_arm
+        jdk_tar_name = params.jdk_tar_name_arm
+    else:
+        Logger.info('Architecture: x86')
+        jdk_download_url = params.jdk_download_url_x86
+        jdk_tar_name = params.jdk_tar_name_x86
+
+    if os.path.exists(os.path.join(params.jdk_installation_dir, jdk_tar_name)):
+        Logger.info('JDK tarball exists. Delete it before downloading')
+        Execute("rm -f {0}".format(os.path.join(params.jdk_installation_dir, jdk_tar_name)))
+
+    if os.path.exists(params.JAVA_HOME):
+        Logger.info('JDK binary has been extracted. Delete it before installation')
+        Execute("rm -rf {0}".format(params.JAVA_HOME))
+
+    Logger.info('Downloading JDK from: {0}'.format(jdk_download_url))
+    Execute("cd {0}; wget {1} -O {2}".format(params.jdk_installation_dir, jdk_download_url, jdk_tar_name),
+            user=params.flink_user)
+
+    Logger.info('Extracting JDK')
+    Execute("cd {0}; tar -zxvf {1}".format(params.jdk_installation_dir, jdk_tar_name), user=params.flink_user)
+    File(os.path.join(params.jdk_installation_dir, jdk_tar_name), action='delete')
 
 def install_flink():
     Logger.info('Creating Flink group')
@@ -84,8 +120,8 @@ def configure_flink():
     import params
     flink_conf_dir = os.path.join(params.FLINK_HOME, 'conf')
 
-    File(os.path.join(flink_conf_dir, 'flink-conf.yaml'),
-         content=Template("flink-conf.yaml.j2"),
+    File(os.path.join(flink_conf_dir, 'config.yaml'),
+         content=InlineTemplate(params.flink_conf),
          owner=params.flink_user,
          group=params.flink_group
          )

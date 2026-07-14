@@ -19,7 +19,7 @@
         <name>content</name>
         <display-name>flink-log4j-session template</display-name>
         <description>Custom flink-log4j-session.properties</description>
-        <value>
+        <value><![CDATA[
 ################################################################################
 #  Licensed to the Apache Software Foundation (ASF) under one
 #  or more contributor license agreements.  See the NOTICE file
@@ -41,7 +41,7 @@
 # Allows this configuration to be modified at runtime. The file will be checked every 30 seconds.
 monitorInterval=30
 
-rootLogger.level = INFO
+rootLogger.level = ${env:ROOT_LOG_LEVEL:-INFO}
 rootLogger.appenderRef.console.ref = ConsoleAppender
 
 appender.console.name = ConsoleAppender
@@ -63,6 +63,7 @@ logger.runtimeutils.level = WARN
 logger.runtimeleader.name = org.apache.flink.runtime.leaderretrieval.ZooKeeperLeaderRetrievalDriver
 logger.runtimeleader.level = WARN
 
+]]>
         </value>
         <value-attributes>
             <type>content</type>

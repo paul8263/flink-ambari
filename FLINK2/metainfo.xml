@@ -17,10 +17,10 @@
     <schemaVersion>2.0</schemaVersion>
     <services>
         <service>
-            <name>FLINK</name>
-            <displayName>Flink</displayName>
-            <comment>一个面向分布式数据流处理和批量数据处理的开源计算平台。支持数据湖Hudi。</comment>
-            <version>1.17.2</version>
+            <name>FLINK2</name>
+            <displayName>Flink2</displayName>
+            <comment>一个面向分布式数据流处理和批量数据处理的开源计算平台。</comment>
+            <version>2.1.3</version>
             <components>
                 <component>
                     <name>FLINK_CLIENT</name>
@@ -98,7 +98,7 @@
                     <osFamily>any</osFamily>
                     <packages>
                         <package>
-                            <name>flink-1.17.2</name>  <!-- Not using. Please make sure the os already contains all the dependencies. -->
+                            <name>flink-2.1.3</name>  <!-- Not using. Please make sure the os already contains all the dependencies. -->
                         </package>
                     </packages>
                 </osSpecific>
