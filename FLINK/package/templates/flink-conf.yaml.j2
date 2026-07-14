@@ -323,6 +323,28 @@ historyserver.archive.fs.dir: {{historyserver_archive_fs_dir}}
 historyserver.archive.fs.refresh-interval: {{historyserver_archive_fs_refresh_interval}}
 {% endif %}
 
+# Metrics
+
+{% if metrics_reporter_promgateway_factory_class != 'none' %}
+metrics.reporter.promgateway.factory.class: {{metrics_reporter_promgateway_factory_class}}
+{% endif %}
+
+{% if metrics_reporter_promgateway_hostUrl != 'none' %}
+metrics.reporter.promgateway.hostUrl: {{metrics_reporter_promgateway_hostUrl}}
+{% endif %}
+
+{% if metrics_reporter_promgateway_jobName != 'none' %}
+metrics.reporter.promgateway.jobName: {{metrics_reporter_promgateway_jobName}}
+{% endif %}
+
+{% if metrics_reporter_promgateway_deleteOnShutdown != 'none' %}
+metrics.reporter.promgateway.deleteOnShutdown: {{metrics_reporter_promgateway_deleteOnShutdown}}
+{% endif %}
+
+{% if metrics_reporter_promgateway_interval != 'none' %}
+metrics.reporter.promgateway.interval: {{metrics_reporter_promgateway_interval}}
+{% endif %}
+
 # Others
 
 {% if classloader_check_leaked_classloader != 'none' %}

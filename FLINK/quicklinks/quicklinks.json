@@ -3,23 +3,16 @@
   "description": "default quick links configuration",
   "configuration": {
     "protocol": {
-      "type":"HTTP_ONLY",
-      "checks":[
-      ]
+      "type":"http"
     },
+
     "links": [
       {
-        "name": "flink_web_ui",
-        "label": "Flink Web UI",
+        "name": "flink_dashboard",
+        "label": "Flink Dashboard (Grafana)",
         "requires_user_name": "false",
-        "component_name": "FLINK_MASTER",
-        "url":"%@://%@:%@",
-        "port":{
-          "http_property": "rest_port",
-          "http_default_port": "8081",
-          "regex": "^(\\d+)$",
-          "site": "flink-conf"
-        }
+        "component_name": "FLINK_CLIENT",
+        "url":"{{grafana_base_url}}/d/flink-dashboard/flink-dashboard-for-job-task-manager"
       }
     ]
   }

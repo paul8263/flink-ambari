@@ -318,6 +318,43 @@
         <description>The configuration below must match one of the values set in "security.kerberos.login.contexts".</description>
     </property>
 
+<!--  Metrics  -->
+
+    <property>
+        <name>metrics_reporter_promgateway_factory_class</name>
+        <value>org.apache.flink.metrics.prometheus.PrometheusPushGatewayReporterFactory</value>
+        <display-name>metrics.reporter.promgateway.factory.class</display-name>
+        <description>Use Prometheus Push Gateway</description>
+    </property>
+
+    <property>
+        <name>metrics_reporter_promgateway_hostUrl</name>
+        <value>USE_PLATFORM_DEFAULT</value>
+        <display-name>metrics.reporter.promgateway.hostUrl</display-name>
+        <description>The PushGateway server host URl including scheme, host name, and port. Default value is use platform default</description>
+    </property>
+
+    <property>
+        <name>metrics_reporter_promgateway_jobName</name>
+        <value>none</value>
+        <display-name>metrics.reporter.promgateway.jobName</display-name>
+        <description>The job name under which metrics will be pushed</description>
+    </property>
+
+    <property>
+        <name>metrics_reporter_promgateway_deleteOnShutdown</name>
+        <value>false</value>
+        <display-name>metrics.reporter.promgateway.deleteOnShutdown</display-name>
+        <description>Specified whether to delete metrics from the PushGateway on shutdown. Flink will try its best to delete the metrics but this is not guaranteed</description>
+    </property>
+
+    <property>
+        <name>metrics_reporter_promgateway_interval</name>
+        <value>60 SECONDS</value>
+        <display-name>metrics.reporter.promgateway.interval</display-name>
+        <description>Interval for sending metrics</description>
+    </property>
+
 <!--  History server  -->
 
     <property>

@@ -19,7 +19,7 @@
         <service>
             <name>FLINK</name>
             <displayName>Flink</displayName>
-            <comment>一个面向分布式数据流处理和批量数据处理的开源计算平台。</comment>
+            <comment>一个面向分布式数据流处理和批量数据处理的开源计算平台。支持数据湖Hudi。</comment>
             <version>1.17.2</version>
             <components>
                 <component>
@@ -28,6 +28,29 @@
                     <category>CLIENT</category>
                     <cardinality>1+</cardinality>
                     <versionAdvertised>true</versionAdvertised>
+                    <dependencies>
+                        <dependency>
+                            <name>HDFS/HDFS_CLIENT</name>
+                            <scope>host</scope>
+                            <auto-deploy>
+                                <enabled>true</enabled>
+                            </auto-deploy>
+                        </dependency>
+                        <dependency>
+                            <name>MAPREDUCE2/MAPREDUCE2_CLIENT</name>
+                            <scope>host</scope>
+                            <auto-deploy>
+                                <enabled>true</enabled>
+                            </auto-deploy>
+                        </dependency>
+                        <dependency>
+                            <name>YARN/YARN_CLIENT</name>
+                            <scope>host</scope>
+                            <auto-deploy>
+                                <enabled>true</enabled>
+                            </auto-deploy>
+                        </dependency>
+                    </dependencies>
                     <commandScript>
                         <script>scripts/flink_master.py</script>
                         <scriptType>PYTHON</scriptType>
@@ -69,7 +92,7 @@
                 </component>
             </components>
 
-            <supportOSandArch>CentOS7-x86_64,CentOS7-aarch64,Kylin10-aarch64,Kylinx10-x86_64,KUX5-x86_64</supportOSandArch>
+            <supportOSandArch>CentOS7-x86_64,KOS5-x86_64,KOS5-aarch64,Kylin10-x86_64,Kylin10-aarch64,HOPEOS22-x86_64,HOPEOS22-aarch64,OPENEULER22-x86_64,HCE2-x86_64,TENCENTOS3-x86_64,TELIGEN3-x86_64,TELIGEN3-aarch64,HCE2-aarch64,TENCENTOS3-aarch64,OPENEULER22-aarch64,UOS20-x86_64,UOS20-aarch64</supportOSandArch>
             <osSpecifics>
                 <osSpecific>
                     <osFamily>any</osFamily>
@@ -80,6 +103,13 @@
                     </packages>
                 </osSpecific>
             </osSpecifics>
+
+            <quickLinksConfigurations>
+                <quickLinksConfiguration>
+                    <fileName>quicklinks.json</fileName>
+                    <default>true</default>
+                </quickLinksConfiguration>
+            </quickLinksConfigurations>
 
             <requiredServices>
                 <service>YARN</service>
