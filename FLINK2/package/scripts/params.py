@@ -60,19 +60,19 @@ jdk_installation_dir = os.path.join(stack_root, STACK_VERSION, 'flink2')
 JAVA_HOME = os.path.join(jdk_installation_dir, JDK_DIR_NAME)
 
 # config.yaml
-flink_conf = config['configurations']['flink-conf']['content']
+flink_conf = config['configurations']['flink2-conf']['content']
 
 # log4j.properties
-log4j_props = config['configurations']['flink-log4j']['content']
+log4j_props = config['configurations']['flink2-log4j']['content']
 
 # log4j-cli.properties
-log4j_cli_props = config['configurations']['flink-log4j-cli']['content']
+log4j_cli_props = config['configurations']['flink2-log4j-cli']['content']
 
 # log4j-console.properties
-log4j_console_props = config['configurations']['flink-log4j-console']['content']
+log4j_console_props = config['configurations']['flink2-log4j-console']['content']
 
 # log4j-session.properties
-log4j_session_props = config['configurations']['flink-log4j-session']['content']
+log4j_session_props = config['configurations']['flink2-log4j-session']['content']
 
 # standalone
 
