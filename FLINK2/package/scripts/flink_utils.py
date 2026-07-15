@@ -77,6 +77,7 @@ def install_jdk():
     File(os.path.join(params.jdk_installation_dir, jdk_tar_name), action='delete')
 
 def install_flink():
+    import params
     Logger.info('Creating Flink install directory')
     Directory([params.flink_installation_dir],
               mode=0755,

@@ -21,10 +21,11 @@
             <displayName>Flink2</displayName>
             <comment>一个面向分布式数据流处理和批量数据处理的开源计算平台。</comment>
             <version>2.1.3</version>
+            <checkFile>flink2.tar</checkFile>
             <components>
                 <component>
                     <name>FLINK2_CLIENT</name>
-                    <displayName>Flink Client</displayName>
+                    <displayName>Flink2 Client</displayName>
                     <category>CLIENT</category>
                     <cardinality>1+</cardinality>
                     <versionAdvertised>true</versionAdvertised>
